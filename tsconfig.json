@@ -15,5 +15,5 @@
     "noEmit": true,
     "types": []
   },
-  "include": ["recipes", "recipe-examples"]
+  "include": ["recipes", "recipe-examples", "ui-kit-example/*.ts"]
 }

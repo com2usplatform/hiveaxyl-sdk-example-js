@@ -16,3 +16,8 @@ node_modules/
 
 # SDK packages installed from a local file instead of the registry
 *.tgz
+
+# UI kit example build output and browser test results
+ui-kit-example/js/
+test-results/
+playwright-report/

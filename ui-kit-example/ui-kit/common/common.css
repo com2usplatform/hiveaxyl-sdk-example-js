@@ -1,0 +1,898 @@
+/* stylelint-disable media-feature-range-notation -- Keep the browser baseline media syntax. */
+
+/*
+ * Design tokens.
+ * Change a value here, not inside a screen stylesheet.
+ */
+.axyl-dialog {
+  /*
+   * Color. Primary, Muted, the field border and the row border are dark enough to meet the
+   * WCAG 2.2 AA contrast minimums (4.5:1 for text, 3:1 for a field or row boundary).
+   */
+  --axyl-primary: #0068ef;
+  --axyl-primary-active: #003ecc;
+  --axyl-primary-disabled: #a8b8cc;
+  --axyl-on-primary: #fff;
+  --axyl-link: var(--axyl-primary);
+  --axyl-bg: #fff;
+  --axyl-surface-soft: #f7f7f7;
+  --axyl-surface-strong: #eef0f3;
+  --axyl-surface-strong-hover: #e5e6e9;
+  --axyl-surface-strong-pressed: #dbdde0;
+  --axyl-toast-bg: #16181c;
+  --axyl-toast-text: #fff;
+  --axyl-text: #0a0b0d;
+  --axyl-text-body: #5b616e;
+  --axyl-muted: #686e75;
+  --axyl-text-disabled: #a8acb3;
+  --axyl-border: #dee1e6;
+  --axyl-row-border: #8b919b;
+  --axyl-input-border: #8c8f93;
+  --axyl-border-soft: #eef0f3;
+  --axyl-danger: #cf202f;
+  --axyl-danger-hover: #fdf4f5;
+  --axyl-danger-pressed: #fae9ea;
+  --axyl-state-hover: #f0f6ff;
+  --axyl-state-pressed: #ebf3ff;
+  --axyl-close-hover: rgb(10 11 13 / 6%);
+  --axyl-close-pressed: rgb(10 11 13 / 12%);
+  --axyl-elevation-1: 0 1px 3px rgb(0 0 0 / 10%);
+  --axyl-elevation-2: 0 12px 32px rgb(0 0 0 / 18%);
+
+  /* Type */
+  --axyl-font: 'Noto Sans', 'Noto Sans KR', 'Noto Sans JP', system-ui, sans-serif;
+
+  /* Size */
+  --axyl-pad: 32px;
+  --axyl-section-gap: 24px;
+  --axyl-field-gap: 16px;
+  --axyl-radius-popup: 24px;
+  --axyl-radius-toast: 16px;
+  --axyl-radius-input: 12px;
+  --axyl-radius-chip: 4px;
+  --axyl-radius-pill: 999px;
+  --axyl-control: 44px;
+  --axyl-input: 48px;
+  --axyl-hit: 48px;
+  --axyl-icon: 20px;
+  --axyl-inset-x: max(env(safe-area-inset-left), env(safe-area-inset-right), 16px);
+  --axyl-inset-y: max(env(safe-area-inset-top), env(safe-area-inset-bottom), 16px);
+
+  /*
+   * Toast position: its distance from the bottom or the top of the window, past the safe area
+   * and the on-screen keyboard. Set the other one to `auto`. The default is 20px from the
+   * bottom, and 16px from the top on a short landscape screen (below). A game may move it, for
+   * example nearer the screen on a wide window.
+   */
+  --axyl-toast-bottom: 20px;
+  --axyl-toast-top: auto;
+
+  /* Motion. One turn of a loading spinner. Reduced-motion settings make it slower. */
+  --axyl-spin-duration: 800ms;
+
+  /*
+   * Motion times. A game may shorten them, or set 0 to turn a motion off.
+   * fade: content and screens that come and go, hover and press colors.
+   * resize: the screen size when its content changes. open: the first screen and its dim.
+   * pending-min: the least time a pending state shows, so a quick answer does not flash it.
+   * done: the check that replaces the sign-in spinner before the screen closes. 0: no check.
+   * The dim's own fade-in keeps a literal time: older browsers do not pass these to ::backdrop.
+   */
+  --axyl-motion-fade: 150ms;
+  --axyl-motion-resize: 200ms;
+  --axyl-motion-open: 200ms;
+  --axyl-motion-pending-min: 400ms;
+  --axyl-motion-done: 350ms;
+  --axyl-motion-icon: 150ms;
+
+  box-sizing: border-box;
+  inline-size: min(544px, calc(100% - 2 * var(--axyl-inset-x)));
+  max-inline-size: none;
+  max-block-size: calc(var(--axyl-viewport, 100vh) - 2 * var(--axyl-inset-y));
+  padding: 0;
+  border: 0;
+  border-radius: var(--axyl-radius-popup);
+  background: var(--axyl-bg);
+
+  /* The 1px popup border is a shadow so it does not narrow the content. */
+  box-shadow:
+    0 0 0 1px var(--axyl-border),
+    var(--axyl-elevation-2);
+  color: var(--axyl-text);
+  color-scheme: light;
+  font:
+    400 14px/1.5 var(--axyl-font),
+    sans-serif;
+  overflow: hidden;
+}
+
+.axyl-dialog[open],
+.axyl-form,
+.axyl-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+ * The popup and the dim fade in. Opacity only: a transform would move the fixed close
+ * button and toast while it runs.
+ */
+@keyframes axyl-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes axyl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.axyl-dialog[open] {
+  animation: axyl-fade-in var(--axyl-motion-open) ease-out;
+}
+
+/* Korean wraps between words, not inside them. A word longer than its line still breaks. */
+.axyl-dialog:lang(ko) {
+  word-break: keep-all;
+}
+
+.axyl-inline[open] {
+  position: relative;
+  margin: 16px auto;
+}
+
+.axyl-dialog[open]:not(.axyl-inline) {
+  margin: auto;
+  inset-block: var(--axyl-viewport-top, 0) var(--axyl-viewport-bottom, 0);
+}
+
+/* Overlay Dim. A literal value: older browsers do not pass custom properties to ::backdrop. */
+.axyl-dialog::backdrop {
+  background: rgb(0 0 0 / 50%);
+  animation: axyl-fade-in 200ms ease-out;
+}
+
+/*
+ * Without a modal <dialog> (Firefox before 98), the kit places the screen above the page and
+ * draws the dim itself. `max-content` stands in for the `fit-content` height of a dialog.
+ */
+.axyl-fallback:not(.axyl-inline) {
+  position: fixed;
+  z-index: 2147483647;
+  inset-inline: 0;
+  block-size: max-content;
+}
+
+.axyl-backdrop {
+  position: fixed;
+  z-index: 2147483646;
+  inset: 0;
+  background: rgb(0 0 0 / 50%);
+  animation: axyl-fade-in 200ms ease-out;
+}
+
+/*
+ * A screen that replaces another keeps the dim: no second fade-in. Its content fades in over a
+ * copy of the old screen that fades out (common.js).
+ */
+.axyl-swap[open],
+.axyl-swap::backdrop,
+.axyl-backdrop.axyl-swap,
+.axyl-ghost-dim {
+  animation: none;
+}
+
+/* The copy of the dim only paints. The page under it works again at once. */
+.axyl-ghost-dim {
+  pointer-events: none;
+}
+
+/* The copy of a closed screen. It only paints, where the screen was, while it fades out. */
+.axyl-ghost {
+  position: fixed;
+  inset: auto;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  max-block-size: none;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* The copy is a popover in the top layer. Its backdrop must not dim the page a second time. */
+.axyl-ghost::backdrop {
+  background: transparent;
+  animation: none;
+}
+
+.axyl-dialog *,
+.axyl-dialog *::before,
+.axyl-dialog *::after {
+  box-sizing: border-box;
+}
+
+.axyl-dialog svg {
+  flex: none;
+  inline-size: var(--axyl-icon);
+  block-size: var(--axyl-icon);
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* Solid icon shapes are filled, not outlined. */
+.axyl-dialog svg .axyl-fill {
+  fill: currentcolor;
+  stroke: none;
+}
+
+.axyl-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Popup layout: header, scrolling content and fixed actions. */
+.axyl-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  min-block-size: var(--axyl-hit);
+  padding-block: calc(var(--axyl-pad) - 8px) 0;
+  padding-inline: var(--axyl-pad) calc(var(--axyl-pad) - 12px);
+}
+
+.axyl-title {
+  min-inline-size: 0;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.33;
+  overflow-wrap: anywhere;
+}
+
+.axyl-content {
+  min-block-size: 0;
+  overflow: auto;
+  padding: 16px var(--axyl-pad);
+  overscroll-behavior: contain;
+}
+
+.axyl-actions {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 8px;
+  padding: 8px var(--axyl-pad) var(--axyl-pad);
+}
+
+.axyl-notice {
+  inline-size: min(400px, calc(100% - 2 * var(--axyl-inset-x)));
+}
+
+.axyl-notice .axyl-content {
+  overflow-wrap: anywhere;
+}
+
+/* While the screen resizes, its content is taller than the screen. Show no scroll bar meanwhile. */
+.axyl-dialog[data-resizing] .axyl-content {
+  overflow: hidden;
+}
+
+.axyl-notice .axyl-content p {
+  margin-block: 0 12px;
+}
+
+.axyl-notice [data-url] {
+  user-select: text;
+}
+
+.axyl-dialog button[hidden] {
+  display: none;
+}
+
+/* Buttons. The default is the Secondary button. */
+.axyl-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: var(--axyl-control);
+  padding: 6px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--axyl-radius-pill);
+  background: var(--axyl-surface-strong);
+  color: var(--axyl-text);
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.15;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--axyl-motion-fade) ease-out,
+    border-color var(--axyl-motion-fade) ease-out,
+    box-shadow var(--axyl-motion-fade) ease-out,
+    color var(--axyl-motion-fade) ease-out,
+    transform 80ms ease-out;
+
+  /* The pressed state is the touch feedback. Drop the browser tap flash and double-tap zoom. */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.axyl-dialog .axyl-primary {
+  background: var(--axyl-primary);
+  color: var(--axyl-on-primary);
+}
+
+.axyl-dialog .axyl-danger {
+  border-color: var(--axyl-danger);
+  background: var(--axyl-bg);
+  color: var(--axyl-danger);
+}
+
+/* Provider rows on the login and account screens. */
+.axyl-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.axyl-dialog .axyl-grid button {
+  justify-content: start;
+  gap: 10px;
+  min-inline-size: 0;
+  padding-block: 6px;
+  padding-inline: 16px;
+  border-color: var(--axyl-row-border);
+  background: var(--axyl-bg);
+  color: var(--axyl-text);
+  line-height: 1.4;
+  text-align: start;
+}
+
+.axyl-dialog button:disabled {
+  cursor: default;
+}
+
+.axyl-dialog .axyl-grid button:disabled {
+  border-color: var(--axyl-border-soft);
+}
+
+.axyl-dialog button:disabled:not(.axyl-primary) {
+  color: var(--axyl-text-disabled);
+}
+
+.axyl-dialog .axyl-primary:disabled {
+  background: var(--axyl-primary-disabled);
+}
+
+/*
+ * Loading: while the game handles a submit, the button keeps its size, color and focus. It is
+ * aria-disabled, not disabled, so it shows no hover or pressed state. The label stays for
+ * screen readers but is hidden, and a spinner sits in its place.
+ */
+.axyl-dialog .axyl-form[aria-busy='true'] .axyl-primary[type='submit'] {
+  position: relative;
+  background: var(--axyl-primary);
+  color: transparent;
+  cursor: default;
+  transform: none;
+}
+
+.axyl-dialog .axyl-form[aria-busy='true'] .axyl-primary[type='submit']::after {
+  position: absolute;
+  inset: 0;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: auto;
+  border: 2px solid rgb(255 255 255 / 40%);
+  border-block-start-color: var(--axyl-on-primary);
+  border-radius: 50%;
+  content: '';
+  animation: axyl-spin var(--axyl-spin-duration) linear infinite;
+}
+
+/* A primary button that waits for a request (busyButton): a spinner in place of its label. */
+.axyl-dialog .axyl-primary[data-busy] {
+  position: relative;
+  color: transparent;
+  cursor: default;
+  transform: none;
+}
+
+.axyl-dialog .axyl-primary[data-busy]:not([data-done])::after {
+  position: absolute;
+  inset: 0;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: auto;
+  border: 2px solid rgb(255 255 255 / 40%);
+  border-block-start-color: var(--axyl-on-primary);
+  border-radius: 50%;
+  content: '';
+  animation: axyl-spin var(--axyl-spin-duration) linear infinite;
+}
+
+/* The check that replaces a button spinner when the request is done (`--axyl-motion-done`). */
+.axyl-dialog .axyl-form[data-done] .axyl-primary[type='submit']::after {
+  content: none;
+}
+
+.axyl-dialog .axyl-button-done,
+.axyl-dialog .axyl-submit-done {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--axyl-on-primary);
+}
+
+.axyl-dialog :focus-visible {
+  outline: 2px solid var(--axyl-primary);
+  outline-offset: 2px;
+}
+
+/* Icon button: an 18px close mark on a 48px target, no background. */
+.axyl-dialog [data-close] {
+  flex: none;
+  inline-size: var(--axyl-hit);
+  min-block-size: var(--axyl-hit);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--axyl-text);
+}
+
+/*
+ * Close button: the mark is a little lighter at rest and full on hover, focus and press. The
+ * round background comes from the button's hover and press colors. No size change.
+ */
+.axyl-dialog [data-close] svg {
+  inline-size: 18px;
+  block-size: 18px;
+  opacity: 0.8;
+  transition: opacity var(--axyl-motion-fade) ease-out;
+}
+
+.axyl-dialog [data-close]:active:not(:disabled) {
+  background: var(--axyl-close-pressed);
+}
+
+/* Password eye: the new state's mark fades in and grows from 0.9 (`--axyl-motion-icon`). */
+.axyl-dialog [data-toggle] svg {
+  transition:
+    opacity var(--axyl-motion-icon) ease-out,
+    transform var(--axyl-motion-icon) ease-out;
+}
+
+.axyl-dialog [data-close][hidden],
+.axyl-panel[hidden] {
+  display: none;
+}
+
+.axyl-form,
+.axyl-panel {
+  min-block-size: 0;
+}
+
+.axyl-dialog button:active:not(:disabled) {
+  background: var(--axyl-surface-strong-pressed);
+  transition-duration: 80ms;
+}
+
+.axyl-dialog .axyl-primary:active:not(:disabled) {
+  background: var(--axyl-primary-active);
+}
+
+.axyl-dialog .axyl-danger:active:not(:disabled) {
+  background: var(--axyl-danger-pressed);
+}
+
+.axyl-dialog .axyl-grid button:active:not(:disabled),
+.axyl-dialog .axyl-actions button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.axyl-dialog .axyl-grid button:active:not(:disabled) {
+  border-color: var(--axyl-primary);
+  background: var(--axyl-state-pressed);
+  box-shadow: none;
+}
+
+.axyl-dialog .axyl-grid button > span:not([class]) {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.axyl-grid img,
+.axyl-provider-chip {
+  flex: none;
+  inline-size: var(--axyl-icon);
+  block-size: var(--axyl-icon);
+}
+
+.axyl-grid img {
+  object-fit: contain;
+}
+
+/* Placeholder for a provider whose app gave no approved icon, lettered with `chipText`. */
+.axyl-provider-chip {
+  display: grid;
+  place-items: center;
+  border-radius: var(--axyl-radius-chip);
+  background: var(--axyl-surface-strong);
+  color: var(--axyl-muted);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.axyl-provider-chip[data-long] {
+  font-size: 8px;
+}
+
+/* The kit's guest mark: a dashed person. */
+.axyl-dialog .axyl-guest-mark {
+  color: #7b8799;
+  stroke-dasharray: 1.8 3;
+}
+
+/* Both marks are drawn, stacked. The connected state fades between them. */
+.axyl-provider-mark {
+  display: grid;
+  flex: none;
+  inline-size: 16px;
+  color: var(--axyl-muted);
+}
+
+.axyl-dialog .axyl-provider-mark svg {
+  display: block;
+  grid-area: 1 / 1;
+  inline-size: 16px;
+  block-size: 16px;
+  transition:
+    opacity var(--axyl-motion-icon) ease-out,
+    transform var(--axyl-motion-icon) ease-out;
+}
+
+/* Link mark: the new state's mark fades in and grows from 0.9 (`--axyl-motion-icon`). */
+[data-connected='true'] > .axyl-provider-mark [data-icon='plus'],
+[data-connected='false'] > .axyl-provider-mark [data-icon='check'] {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* Input group: label, 48px field with a leading icon, optional visibility toggle, error. */
+.axyl-field + .axyl-field {
+  margin-block-start: var(--axyl-field-gap);
+}
+
+.axyl-field label {
+  display: block;
+  margin-block-end: 8px;
+  color: var(--axyl-text);
+  font-weight: 500;
+}
+
+.axyl-input-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.axyl-dialog .axyl-input-row > svg {
+  position: absolute;
+  inset-inline-start: 14px;
+  color: var(--axyl-muted);
+}
+
+.axyl-input-row input {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  block-size: var(--axyl-input);
+  padding-block: 0;
+  padding-inline: 44px 16px;
+  border: 1px solid var(--axyl-input-border);
+  border-radius: var(--axyl-radius-input);
+  background: var(--axyl-bg);
+  color: inherit;
+  font: inherit;
+}
+
+.axyl-input-row input::placeholder {
+  color: var(--axyl-muted);
+  opacity: 1;
+}
+
+.axyl-input-row input[aria-invalid='true'] {
+  border-color: var(--axyl-danger);
+}
+
+/* Password fields carry the visibility toggle at the end. */
+.axyl-input-row input[autocomplete$='password'] {
+  padding-inline-end: var(--axyl-hit);
+}
+
+.axyl-dialog .axyl-input-row [data-toggle] {
+  position: absolute;
+  inset-inline-end: 0;
+  inline-size: var(--axyl-hit);
+  min-block-size: var(--axyl-input);
+  padding: 0;
+  border: 0;
+  border-radius: var(--axyl-radius-input);
+  background: transparent;
+  color: var(--axyl-muted);
+}
+
+.axyl-dialog .axyl-input-row [data-toggle]:active {
+  background: transparent;
+  color: var(--axyl-text);
+}
+
+/* Both eye marks are stacked in the toggle. The state fades between them. */
+.axyl-dialog .axyl-input-row [data-toggle] svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
+[data-toggle]:not([data-showing='true']) [data-icon='hide'],
+[data-toggle][data-showing='true'] [data-icon='show'] {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* The close mark at full strength. After the other icon rules, which are less specific. */
+.axyl-dialog [data-close]:is(:hover, :focus-visible, :active):not(:disabled) svg {
+  opacity: 1;
+}
+
+.axyl-error {
+  margin: 8px 0 0;
+  color: var(--axyl-danger);
+  overflow-wrap: anywhere;
+}
+
+.axyl-error:empty {
+  margin: 0;
+}
+
+.axyl-error:not(:empty) {
+  animation: axyl-fade-in var(--axyl-motion-fade) ease-out;
+}
+
+/*
+ * Toast: its own layer at the bottom center of the safe area, never over the dim. Its position
+ * comes from `--axyl-toast-bottom` and `--axyl-toast-top`. An `auto` value makes its calc()
+ * invalid, and an invalid inset falls back to `auto`.
+ */
+.axyl-toast {
+  position: fixed;
+  inset-inline: 0;
+  /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties -- Two
+     declarations: an `auto` value voids only its own side, a shorthand would void both. */
+  inset-block-start: calc(
+    var(--axyl-toast-top) + env(safe-area-inset-top) + var(--axyl-viewport-top, 0px)
+  );
+  inset-block-end: calc(
+    var(--axyl-toast-bottom) + env(safe-area-inset-bottom) + var(--axyl-viewport-bottom, 0px)
+  );
+  z-index: 1;
+  inline-size: max-content;
+  max-inline-size: min(560px, calc(100% - 32px));
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.axyl-toast:not(:empty),
+.axyl-toast[data-steady] {
+  display: flex;
+  align-items: center;
+  min-block-size: 48px;
+  padding: 12px 16px;
+  border-radius: var(--axyl-radius-toast);
+  background: var(--axyl-toast-bg);
+  box-shadow: var(--axyl-elevation-2);
+  color: var(--axyl-toast-text);
+  overflow-wrap: anywhere;
+  animation: axyl-fade-in 200ms ease-out;
+}
+
+/* A toast whose text is replaced keeps its box and does not fade in again. */
+.axyl-toast[data-steady] {
+  animation: none;
+}
+
+/* The toast fades out for its last 200ms. */
+.axyl-toast[data-leaving] {
+  opacity: 0;
+  transition: opacity 200ms ease-in;
+}
+
+@media (hover: hover) {
+  .axyl-dialog button:hover:not(:disabled, :active) {
+    background: var(--axyl-surface-strong-hover);
+  }
+
+  .axyl-dialog .axyl-primary:hover:not(:disabled, :active) {
+    background: var(--axyl-primary-active);
+  }
+
+  .axyl-dialog .axyl-danger:hover:not(:disabled, :active) {
+    background: var(--axyl-danger-hover);
+  }
+
+  .axyl-dialog [data-close]:hover:not(:active) {
+    background: var(--axyl-close-hover);
+  }
+
+  .axyl-dialog .axyl-input-row [data-toggle]:hover:not(:active) {
+    background: transparent;
+    color: var(--axyl-text);
+  }
+
+  .axyl-dialog .axyl-grid button:hover:not(:disabled, :active) {
+    border-color: var(--axyl-primary);
+    background: var(--axyl-state-hover);
+    box-shadow: var(--axyl-elevation-1);
+  }
+}
+
+@media (max-width: 639px) {
+  .axyl-toast {
+    max-inline-size: min(360px, calc(100% - 32px));
+  }
+}
+
+@media (orientation: portrait) and (max-width: 599px) {
+  .axyl-dialog {
+    --axyl-pad: 16px;
+    --axyl-section-gap: 16px;
+    --axyl-field-gap: 12px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 599px) {
+  .axyl-dialog {
+    --axyl-pad: 24px;
+    --axyl-section-gap: 16px;
+    --axyl-field-gap: 12px;
+    --axyl-toast-top: 16px;
+    --axyl-toast-bottom: auto;
+  }
+}
+
+/* Forced colors drop the round background. An outline shows hover and press on the close button. */
+@media (forced-colors: active) {
+  .axyl-dialog [data-close]:is(:hover, :active):not(:disabled) {
+    outline: 1px solid ButtonText;
+    outline-offset: -6px;
+  }
+
+  .axyl-dialog [data-close] svg {
+    opacity: 1;
+  }
+}
+
+/*
+ * Forced colors drop box shadows, so the popup edge would vanish. Draw it as an outline. A login
+ * with `card: false` has no card to outline. They also repaint the hidden label of a loading
+ * submit button and the gap in its spinner. Paint the label in the button color and keep the gap
+ * open.
+ */
+@media (forced-colors: active) {
+  .axyl-dialog:not(.axyl-inline, [data-cardless]) {
+    outline: 1px solid CanvasText;
+  }
+
+  .axyl-dialog .axyl-form[aria-busy='true'] .axyl-primary[type='submit'] {
+    background: ButtonFace;
+    color: ButtonFace;
+  }
+
+  .axyl-dialog .axyl-form[aria-busy='true'] .axyl-primary[type='submit']::after {
+    border-color: ButtonText;
+    border-block-start-color: ButtonFace;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The button and toast rules are more specific than `.axyl-dialog *`, so name them too. */
+  .axyl-dialog *,
+  .axyl-dialog button,
+  .axyl-toast[data-leaving] {
+    transition: none;
+  }
+
+  .axyl-dialog[open],
+  .axyl-dialog::backdrop,
+  .axyl-backdrop,
+  .axyl-toast:not(:empty),
+  .axyl-error:not(:empty),
+  .axyl-dialog [data-view-in] {
+    animation: none;
+  }
+
+  [data-toggle] svg,
+  .axyl-provider-mark svg {
+    transform: none;
+  }
+
+  .axyl-dialog [data-close] svg,
+  .axyl-dialog [data-toggle] svg,
+  .axyl-dialog .axyl-provider-mark svg {
+    transition: none;
+  }
+
+  /* A spinner carries the loading state, so it keeps turning, more slowly. */
+  .axyl-dialog {
+    --axyl-spin-duration: 2s;
+  }
+}
+
+/*
+ * `motion: false` (common.js): the screen and its dim have no motion. The motion times are 0 on
+ * the screen. These rules cover the fixed times. A spinner still turns: it shows a state.
+ * `*` outranks the button rules. A pressed button sets only a duration, so it has no transition.
+ */
+.axyl-dialog[data-motion='off'] *,
+.axyl-dialog[data-motion='off'] .axyl-toast[data-leaving] {
+  transition: none;
+}
+
+.axyl-dialog[data-motion='off'][open],
+.axyl-dialog[data-motion='off']::backdrop,
+.axyl-backdrop[data-motion='off'],
+.axyl-dialog[data-motion='off'] .axyl-toast:not(:empty),
+.axyl-dialog[data-motion='off'] .axyl-error:not(:empty),
+.axyl-dialog[data-motion='off'] [data-view-in] {
+  animation: none;
+}
+
+/*
+ * Dark theme. These values are provisional. Each surface step differs from the one below it, and
+ * the toast is lighter than the card so it stands apart where it overlaps the card.
+ */
+.axyl-dialog[data-theme='dark'] {
+  --axyl-primary-disabled: #28384f;
+  --axyl-link: #aecbff;
+  --axyl-bg: #16181c;
+  --axyl-surface-soft: #0a0b0d;
+  --axyl-surface-strong: #26292f;
+  --axyl-surface-strong-hover: #2e3138;
+  --axyl-surface-strong-pressed: #363a41;
+  --axyl-toast-bg: #33363d;
+  --axyl-text: #fff;
+  --axyl-text-body: #a8acb3;
+  --axyl-muted: #a8acb3;
+  --axyl-text-disabled: #5b616e;
+  --axyl-border: #5b616e;
+  --axyl-row-border: #6b7280;
+  --axyl-input-border: #616774;
+  --axyl-border-soft: rgb(255 255 255 / 12%);
+  --axyl-danger: #ff9eaa;
+  --axyl-danger-hover: rgb(255 158 170 / 8%);
+  --axyl-danger-pressed: rgb(255 158 170 / 16%);
+  --axyl-state-hover: rgb(22 119 255 / 16%);
+  --axyl-state-pressed: rgb(22 119 255 / 24%);
+  --axyl-close-hover: rgb(255 255 255 / 8%);
+  --axyl-close-pressed: rgb(255 255 255 / 16%);
+
+  color-scheme: dark;
+}

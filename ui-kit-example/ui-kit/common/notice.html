@@ -1,0 +1,24 @@
+<template>
+  <dialog class="axyl-dialog axyl-notice">
+    <header class="axyl-header">
+      <h2 class="axyl-title" data-title data-text="web.notice.title">Notice</h2>
+      <button type="button" data-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2.7 2.7l18.6 18.6M21.3 2.7 2.7 21.3" />
+        </svg>
+      </button>
+    </header>
+    <div class="axyl-content">
+      <p data-message></p>
+      <div data-address hidden>
+        <p><bdi data-url></bdi></p>
+        <button type="button" data-copy></button>
+      </div>
+    </div>
+    <div class="axyl-actions">
+      <button type="button" data-secondary hidden></button>
+      <button type="button" class="axyl-primary" data-primary data-text="web.notice.ok">OK</button>
+    </div>
+    <div class="axyl-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </dialog>
+</template>
