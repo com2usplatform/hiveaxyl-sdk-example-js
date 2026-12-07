@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hive Axyl UI Kit Example</title>
+    <link rel="stylesheet" href="./ui-kit/common/common.css" />
+    <link rel="stylesheet" href="./ui-kit/login/login.css" />
+    <link rel="stylesheet" href="./ui-kit/username-login/username-login.css" />
+    <link rel="stylesheet" href="./ui-kit/password-change/password-change.css" />
+    <link rel="stylesheet" href="./ui-kit/account/account.css" />
+    <!-- Pin an exact SDK version with SRI. See "Install" in INTEGRATION.md. -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@com2usplatform/hiveaxyl@1.0.1/dist/hiveaxyl-sdk.iife.js"
+      integrity="sha384-V0Z0tbtS5w8um5mdCm/um7lrTIPdo6qktkFPfZYQqj5nCL6UFO99Skm0Weou5N/p"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Hive Axyl UI Kit Example</h1>
+      <p id="status" role="status">Loading…</p>
+      <p>
+        <button type="button" id="open-login" hidden>Sign in</button>
+        <button type="button" id="open-account" hidden>Account</button>
+        <button type="button" id="open-password-change" hidden>Change password</button>
+      </p>
+    </main>
+  </body>
+</html>

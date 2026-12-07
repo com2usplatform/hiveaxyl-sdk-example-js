@@ -1,0 +1,69 @@
+<template
+  ><dialog class="axyl-dialog axyl-account">
+    <div class="axyl-panel" data-account>
+      <header class="axyl-header">
+        <div class="axyl-account-heading">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="axyl-fill"
+              fill-rule="evenodd"
+              d="M10.25 4.19L10.25 2.7A0.7 0.7 0 0 1 10.95 2L13.05 2A0.7 0.7 0 0 1 13.75 2.7L13.75 4.19A8 8 0 0 1 16.28 5.24L17.34 4.19A0.7 0.7 0 0 1 18.33 4.19L19.81 5.67A0.7 0.7 0 0 1 19.81 6.66L18.76 7.72A8 8 0 0 1 19.81 10.25L21.3 10.25A0.7 0.7 0 0 1 22 10.95L22 13.05A0.7 0.7 0 0 1 21.3 13.75L19.81 13.75A8 8 0 0 1 18.76 16.28L19.81 17.34A0.7 0.7 0 0 1 19.81 18.33L18.33 19.81A0.7 0.7 0 0 1 17.34 19.81L16.28 18.76A8 8 0 0 1 13.75 19.81L13.75 21.3A0.7 0.7 0 0 1 13.05 22L10.95 22A0.7 0.7 0 0 1 10.25 21.3L10.25 19.81A8 8 0 0 1 7.72 18.76L6.66 19.81A0.7 0.7 0 0 1 5.67 19.81L4.19 18.33A0.7 0.7 0 0 1 4.19 17.34L5.24 16.28A8 8 0 0 1 4.19 13.75L2.7 13.75A0.7 0.7 0 0 1 2 13.05L2 10.95A0.7 0.7 0 0 1 2.7 10.25L4.19 10.25A8 8 0 0 1 5.24 7.72L4.19 6.66A0.7 0.7 0 0 1 4.19 5.67L5.67 4.19A0.7 0.7 0 0 1 6.66 4.19L7.72 5.24A8 8 0 0 1 10.25 4.19ZM14.9 12a2.9 2.9 0 1 0-5.8 0 2.9 2.9 0 1 0 5.8 0Z"
+            />
+          </svg>
+          <h2 class="axyl-title" data-title data-text="account.title">account.title</h2>
+        </div>
+        <button type="button" data-close autofocus aria-label="common.close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.7 2.7l18.6 18.6M21.3 2.7 2.7 21.3" />
+          </svg>
+        </button>
+      </header>
+      <div class="axyl-content">
+        <dl class="axyl-account-details">
+          <div>
+            <dt data-text="account.nickname">account.nickname</dt>
+            <dd><span data-value="nickname"></span></dd>
+          </div>
+          <div>
+            <dt data-text="account.server">account.server</dt>
+            <dd><span data-value="server"></span></dd>
+          </div>
+          <div>
+            <dt data-text="account.csCode">account.csCode</dt>
+            <dd>
+              <span data-value="csCode"></span
+              ><button type="button" data-copy>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    class="axyl-fill"
+                    d="M6 4h8a1.5 1.5 0 0 1 1.5 1.5v2H9.3a2 2 0 0 0-2 2v6H6a1.5 1.5 0 0 1-1.5-1.5v-8.5A1.5 1.5 0 0 1 6 4z"
+                  />
+                  <rect x="9" y="9" width="10" height="10.4" rx="1.6" />
+                </svg>
+                <span class="axyl-visually-hidden" data-text="account.csCode.copy"
+                  >account.csCode.copy</span
+                >
+              </button>
+            </dd>
+          </div>
+        </dl>
+        <h3 data-text="account.link.title">account.link.title</h3>
+        <div class="axyl-grid" data-providers></div>
+      </div>
+      <div class="axyl-actions">
+        <button type="button" data-delete class="axyl-danger" data-text="account.delete">
+          account.delete</button
+        ><button type="button" data-logout class="axyl-primary" data-text="account.logout">
+          account.logout
+        </button>
+      </div>
+    </div>
+    <div class="axyl-panel" data-confirmation hidden>
+      <div class="axyl-content"><p data-confirm-message></p></div>
+      <div class="axyl-actions">
+        <button type="button" data-cancel>common.cancel</button
+        ><button type="button" data-confirm>account.delete</button>
+      </div>
+    </div>
+    <div class="axyl-toast" role="status" aria-live="polite" aria-atomic="true"></div></dialog
+></template>

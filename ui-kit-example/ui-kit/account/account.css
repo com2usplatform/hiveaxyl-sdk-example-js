@@ -1,0 +1,154 @@
+/* stylelint-disable media-feature-range-notation -- Keep the browser baseline media syntax. */
+
+/* The account popup is up to 960px wide. The confirmation card is 360px. */
+.axyl-account {
+  inline-size: min(960px, calc(100% - 2 * var(--axyl-inset-x)));
+}
+
+.axyl-account[data-view='confirmation'] {
+  inline-size: min(360px, calc(100% - 2 * var(--axyl-inset-x)));
+}
+
+/* The view that just came in, the account panel or the confirmation, fades in. */
+.axyl-account [data-view-in] {
+  animation: axyl-fade-in var(--axyl-motion-fade) ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axyl-account [data-view-in] {
+    animation: none;
+  }
+}
+
+.axyl-account-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.axyl-account .axyl-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--axyl-section-gap);
+}
+
+/* Account info: a caption over a read-only value. One column on phones, one row when wide,
+   where the CS Code takes the widest share (1:1:2). */
+.axyl-account-details {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.axyl-account-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.axyl-account-details dt {
+  color: var(--axyl-text-body);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.axyl-account-details dd {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 40px;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 12px 8px;
+  border-radius: var(--axyl-radius-chip);
+  background: var(--axyl-surface-soft);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.axyl-account-details dd > span {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.axyl-dialog .axyl-account-details [data-copy] {
+  position: relative;
+  flex: none;
+  inline-size: 32px;
+  min-block-size: 32px;
+  margin: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--axyl-radius-chip);
+  background: transparent;
+  color: var(--axyl-text-body);
+}
+
+/* The icon stays 32px; the touch target grows to 48px. */
+.axyl-account-details [data-copy]::after {
+  position: absolute;
+  inset: -8px;
+  content: '';
+}
+
+.axyl-dialog .axyl-account-details [data-copy]:active:not(:disabled) {
+  background: var(--axyl-surface-strong);
+}
+
+/* The section title sits 8px above its list. */
+.axyl-account h3 {
+  margin: 0 0 calc(8px - var(--axyl-section-gap));
+  color: var(--axyl-text-body);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.axyl-account [data-confirm-message] {
+  margin-block: 16px 8px;
+  font-size: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Connected: Primary border and label with a check. Disconnected: a plus. */
+.axyl-dialog.axyl-account .axyl-grid [data-connected='true']:not(:disabled, :active) {
+  border-color: var(--axyl-primary);
+  background: var(--axyl-state-hover);
+  color: var(--axyl-link);
+}
+
+.axyl-account [data-connected='true'] .axyl-provider-mark {
+  color: var(--axyl-link);
+}
+
+.axyl-account .axyl-grid button:disabled .axyl-provider-mark {
+  color: var(--axyl-text-disabled);
+}
+
+@media (hover: hover) {
+  .axyl-dialog .axyl-account-details [data-copy]:hover:not(:active) {
+    background: var(--axyl-surface-strong);
+    color: var(--axyl-text);
+  }
+}
+
+@media (min-width: 600px), (orientation: landscape) and (min-width: 528px) {
+  .axyl-account .axyl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .axyl-account-details {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.axyl-account-warning {
+  margin-block: 0 12px;
+  padding: 8px 12px;
+  background: var(--axyl-surface-soft);
+  color: var(--axyl-text);
+  overflow-wrap: anywhere;
+}

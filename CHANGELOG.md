@@ -4,7 +4,16 @@ Changes to the recipes and the examples that call them are documented in this fi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-An entry earns its place here by its effect on games that copied a recipe. A change with no effect on the recipes or on the behavior they ship does not belong here.
+An entry earns its place here by its effect on games that copied a recipe or an example. A change with no effect on them or on the behavior they ship does not belong here.
+
+## [1.1.0] - 2026-12-07
+
+Verified against `@com2usplatform/hiveaxyl` 1.0.1 and the reference UI kit 1.0.0. The recipes, the usage examples and the callback page are unchanged. A game on 1.0.1 has nothing to update.
+
+### Added
+
+- [`ui-kit-example/`](ui-kit-example/): the reference UI kit's sign-in, username sign-in, password change and account screens, connected to the login recipe. [`ui-kit-example/connect.ts`](ui-kit-example/connect.ts) answers the kit's events with `connectUiKit()`. When another sign-in replaces the player, it closes the open account or password change screen, so a delete, unlink or password change started there does not run for the new player. [`ui-kit-example/ui-kit/`](ui-kit-example/ui-kit/) holds a copy of the kit. Open the page with `?mock=1` to try the screens without an App ID. See [Connect the UI kit](README.md#connect-the-ui-kit).
+- [`INTEGRATION.md`](INTEGRATION.md): a section on using the reference UI kit.
 
 ## [1.0.1] - 2026-11-26
 

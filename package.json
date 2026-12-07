@@ -7,12 +7,16 @@
     "url": "git+https://github.com/com2usplatform/hiveaxyl-sdk-example-js.git"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "build:ui-kit-example": "tsc recipes/login.ts ui-kit-example/connect.ts --target es2022 --module esnext --noCheck --ignoreConfig --rootDir . --outDir ui-kit-example/js"
   },
   "dependencies": {
     "@com2usplatform/hiveaxyl": "1.0.1"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "@playwright/test": "^1.65.1",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

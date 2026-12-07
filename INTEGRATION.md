@@ -288,6 +288,10 @@ const redirectToApple = () =>
 
 Each call returns `undefined` once the page starts to move, or a `failure`. The Google call returns a promise of the same. `newPkce()` rejects when Web Crypto fails. Wrap only `await axyl.auth.newPkce()` in `try`/`catch`, not `startRedirectSignIn()` or the whole button. In the `catch`, rethrow `AxylUsageError`, which means a code error such as a call after `dispose()`. For any other error, show a message that asks the player to try again.
 
+#### Use the reference UI kit
+
+The [reference UI kit](https://github.com/com2usplatform/hiveaxyl-sdk-ui-js) gives you sign-in, username sign-in, password change and account screens. The screens only emit events. [`ui-kit-example/connect.ts`](ui-kit-example/connect.ts) answers them with the login recipe and keeps the rules above: it calls `provider()` and `linkProvider()` in the event handler before any `await`, preloads Apple JS when the sign-in screen opens and finishes a page-moving sign-in in `start()`. Check `isBlock` in your `onSignedIn` hook. [Connect the UI kit](README.md#connect-the-ui-kit) in the README lists the steps.
+
 ### 4. Call a module
 
 ```ts

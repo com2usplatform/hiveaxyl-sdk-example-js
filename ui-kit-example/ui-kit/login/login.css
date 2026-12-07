@@ -1,0 +1,237 @@
+/* stylelint-disable media-feature-range-notation -- Keep the browser baseline media syntax. */
+
+/*
+ * The login screen is a card like every popup. On a wide screen the card fits the 305px list.
+ * A short landscape screen keeps 640px for the two-column list (below).
+ */
+.axyl-login {
+  --axyl-title-gap: 24px;
+
+  inline-size: min(var(--axyl-login-width, 432px), calc(100% - 2 * var(--axyl-inset-x)));
+}
+
+/*
+ * The title is centered on the card. The close button sits at the card's top corner, out of the
+ * flow, and the header keeps its width clear on both sides so a long title wraps before it.
+ */
+.axyl-login .axyl-header {
+  position: relative;
+  justify-content: center;
+  min-block-size: calc(var(--axyl-pad) - 8px + var(--axyl-hit));
+  padding-inline: calc(var(--axyl-pad) - 12px + var(--axyl-hit));
+}
+
+.axyl-login .axyl-header [data-close] {
+  position: absolute;
+  inset-block-start: calc(var(--axyl-pad) - 8px);
+  inset-inline-end: calc(var(--axyl-pad) - 12px);
+}
+
+.axyl-login .axyl-title {
+  text-align: center;
+}
+
+.axyl-login .axyl-content {
+  padding-block: var(--axyl-title-gap) var(--axyl-pad);
+}
+
+.axyl-login .axyl-grid {
+  inline-size: min(100%, 305px);
+  margin-inline: auto;
+}
+
+.axyl-login .axyl-grid button {
+  min-block-size: 48px;
+}
+
+/*
+ * Status notes on the login screen: the sign-out reason, the guest warning and the pending
+ * sign-in. On the card each is a flat soft box, as the account screen's warning, with the field
+ * radius so it does not look like a pill-shaped button.
+ */
+.axyl-signed-out,
+.axyl-guest-warning,
+.axyl-login-pending {
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--axyl-radius-input);
+  background: var(--axyl-surface-soft);
+  color: var(--axyl-text);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.axyl-signed-out,
+.axyl-login-pending {
+  inline-size: min(100%, 360px);
+  margin-inline: auto;
+}
+
+.axyl-signed-out {
+  margin-block-end: 12px;
+}
+
+.axyl-guest-warning {
+  grid-column: 1 / -1;
+}
+
+.axyl-login-pending {
+  margin-block-start: 16px;
+}
+
+.axyl-login-pending p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+/* The cancel button fills the card. */
+.axyl-dialog .axyl-login-pending button {
+  inline-size: 100%;
+}
+
+.axyl-row-spinner,
+.axyl-login-pending:not([data-chosen]) p::before {
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  border: 2px solid var(--axyl-primary);
+  border-block-start-color: transparent;
+  border-radius: 50%;
+  animation: axyl-spin var(--axyl-spin-duration) linear infinite;
+}
+
+.axyl-login-pending:not([data-chosen]) p::before {
+  content: '';
+}
+
+/* The check that replaces the spinner when the sign-in is done (`--axyl-motion-done`). */
+.axyl-dialog .axyl-row-done {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--axyl-primary);
+}
+
+/*
+ * The provider the pending sign-in is for keeps its text color, takes a 2px Primary border and
+ * shows a spinner at its end. The other providers keep the disabled look.
+ */
+.axyl-dialog.axyl-login .axyl-grid button[data-pending]:disabled {
+  border-color: var(--axyl-primary);
+  box-shadow: inset 0 0 0 1px var(--axyl-primary);
+  color: var(--axyl-text);
+}
+
+/*
+ * `card: false`: the login screen has no card. The title and buttons sit on the dimmed game,
+ * and the close button sits at the top corner of the safe area. For a game whose canvas fills
+ * the window. The list keeps the 640px screen width.
+ */
+.axyl-login[data-cardless] {
+  --axyl-title-gap: 32px;
+
+  inline-size: min(var(--axyl-login-width, 640px), calc(100% - 2 * var(--axyl-inset-x)));
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+}
+
+.axyl-login[data-cardless] .axyl-header {
+  min-block-size: var(--axyl-hit);
+  padding: var(--axyl-pad) var(--axyl-pad) 0;
+}
+
+/*
+ * Without a card, the title and close button sit on the dim, so its dim is darker than a
+ * popup's: white text on a white page reaches about 5.7:1. A literal value, as for every
+ * ::backdrop.
+ */
+.axyl-login[data-cardless]:not(.axyl-ghost)::backdrop,
+.axyl-backdrop[data-cardless] {
+  background: rgb(0 0 0 / 60%);
+}
+
+/* The status notes sit on the dim, so each is an opaque raised card. */
+.axyl-login[data-cardless] :is(.axyl-signed-out, .axyl-guest-warning, .axyl-login-pending) {
+  background: var(--axyl-bg);
+  box-shadow:
+    0 0 0 1px var(--axyl-border),
+    var(--axyl-elevation-2);
+}
+
+.axyl-login[data-cardless] .axyl-header [data-close] {
+  position: fixed;
+  inset-block-start: calc(16px + env(safe-area-inset-top));
+
+  /* The inline end is the left edge in right-to-left text, so clear the wider side inset. */
+  inset-inline-end: calc(16px + max(env(safe-area-inset-left), env(safe-area-inset-right)));
+  color: #fff;
+}
+
+.axyl-login[data-cardless] [data-close]:active:not(:disabled) {
+  background: rgb(0 0 0 / 30%);
+}
+
+@media (hover: hover) {
+  .axyl-login[data-cardless] [data-close]:hover:not(:active) {
+    background: rgb(0 0 0 / 18%);
+  }
+}
+
+@media (max-width: 599px), (orientation: landscape) and (max-height: 599px) {
+  .axyl-login,
+  .axyl-login[data-cardless] {
+    --axyl-pad: 16px;
+    --axyl-title-gap: 24px;
+  }
+
+  .axyl-login .axyl-grid {
+    inline-size: min(100%, 260px);
+  }
+
+  .axyl-login .axyl-grid button {
+    min-block-size: 44px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 599px) {
+  .axyl-login,
+  .axyl-login[data-cardless] {
+    --axyl-title-gap: 20px;
+
+    inline-size: min(var(--axyl-login-width, 640px), calc(100% - 2 * var(--axyl-inset-x)));
+  }
+
+  .axyl-login .axyl-grid[data-two-columns='true'] {
+    inline-size: 528px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Forced colors drop box shadows, repaint the transparent spinner gap and gray out every disabled
+ * provider. Give the status cards an outline, keep the spinner gap open and mark the chosen
+ * provider with the highlight color.
+ */
+@media (forced-colors: active) {
+  .axyl-signed-out,
+  .axyl-guest-warning,
+  .axyl-login-pending {
+    outline: 1px solid CanvasText;
+  }
+
+  .axyl-login-pending:not([data-chosen]) p::before {
+    border-block-start-color: Canvas;
+  }
+
+  .axyl-row-spinner {
+    border-block-start-color: ButtonFace;
+  }
+
+  .axyl-dialog.axyl-login .axyl-grid button[data-pending]:disabled {
+    border-color: Highlight;
+    color: ButtonText;
+  }
+}

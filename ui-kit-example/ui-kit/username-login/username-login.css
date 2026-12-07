@@ -1,0 +1,33 @@
+.axyl-username-login .axyl-content > p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 4px;
+  margin-block: 0 8px;
+  color: var(--axyl-text-body);
+}
+
+/* Text button: a link to the app's sign-up flow. */
+.axyl-dialog.axyl-username-login [data-create] {
+  min-inline-size: var(--axyl-control);
+  padding-inline: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--axyl-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.axyl-dialog.axyl-username-login [data-create]:active:not(:disabled) {
+  background: var(--axyl-state-pressed);
+}
+
+@media (hover: hover) {
+  .axyl-dialog.axyl-username-login [data-create]:hover:not(:active) {
+    background: var(--axyl-state-hover);
+  }
+}
+
+.axyl-username-login [data-form-error]:not(:empty) {
+  margin-block-start: 12px;
+}
